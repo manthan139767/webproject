@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        /* Basic body styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f9f9f9;
+        }
+
+        /* Style for the menu bar */
+        .menu-bar {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 10px 20px;
+            background-color: #f0f0f0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* Style for all menu buttons/links */
+        .menu-link {
+            text-decoration: none;
+            color: black;
+            font-size: 14px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .menu-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* --- CSS FOR THE MAIN LOGIN FORM --- */
+        .main-form-container {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .main-form-container h1 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        
+        /* --- CSS for Forms --- */
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* Important */
+            font-family: Arial, sans-serif;
+        }
+
+        /* Error Message Styling */
+        .error-message {
+            color: red;
+            font-size: 12px;
+            margin-top: 3px;
+            height: 15px; /* Reserve space */
+        }
+
+        /* Submit Button */
+        .form-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .form-button:hover {
+            background-color: #0056b3;
+        }
+
+        /* --- CSS for Form Switch Link --- */
+        .form-switch-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .form-switch-link a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .form-switch-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="menu-bar">
+           <a href="index.html" class="menu-link">Home</a>
+        <a href="gallery.html" class="menu-link">Images</a>
+        
+        <a href="signup.html" class="menu-link">Sign Up</a>
+    </div>
+
+    <div class="main-form-container">
+        <form id="login-form">
+            <h1>Login</h1>
+            
+            <div class="input-group">
+                <label for="login-email">Email</label>
+                <input type="text" id="login-email" name="email">
+                <div class="error-message" id="login-email-error"></div>
+            </div>
+
+            <div class="input-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" name="password">
+                <div class="error-message" id="login-password-error"></div>
+            </div>
+
+            <button type="submit" class="form-button">Login</button>
+
+            <!-- Link to the Sign Up page -->
+            <p class="form-switch-link">
+                Don't have an account? 
+                <a href="signup.html">Sign Up</a>
+            </p>
+        </form>
+    </div>
+    <!-- =================================== -->
+    <!--       END OF MAIN LOGIN FORM        -->
+    <!-- =================================== -->
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const loginForm = document.getElementById("login-form");
+
+            function showError(fieldId, message) {
+                const errorField = document.getElementById(fieldId);
+                if (errorField) {
+                    errorField.textContent = message;
+                }
+            }
+
+            function clearErrors() {
+                const errorMessages = document.querySelectorAll(".error-message");
+                errorMessages.forEach(msg => { msg.textContent = ""; });
+            }
+
+            function isValidEmail(email) {
+                const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return regex.test(email);
+            }
+
+            if (loginForm) {
+                loginForm.addEventListener("submit", function(event) {
+                    event.preventDefault();
+                    clearErrors();
+                    let isValid = true;
+
+                    const email = document.getElementById("login-email").value.trim();
+                    const password = document.getElementById("login-password").value.trim();
+
+                    if (email === "") {
+                        showError("login-email-error", "Email is required.");
+                        isValid = false;
+                    } else if (!isValidEmail(email)) {
+                        showError("login-email-error", "Please enter a valid email.");
+                        isValid = false;
+                    }
+
+                    if (password === "") {
+                        showError("login-password-error", "Password is required.");
+                        isValid = false;
+                    }
+
+                    if (isValid) {
+                        alert("Login successful!");
+                        loginForm.reset();
+                        // In a real app, you would redirect here
+                        // window.location.href = "dashboard.html";
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

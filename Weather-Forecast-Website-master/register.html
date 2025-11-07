@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-image: url('https://images.pexels.com/photos/1766838/pexels-photo-1766838.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            background-attachment: fixed;
+        }
+
+        .menu-bar {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 10px 20px;
+            background-color: #f0f0f0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .menu-link {
+            text-decoration: none;
+            color: black;
+            font-size: 14px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .menu-link:hover {
+            text-decoration: underline;
+        }
+        
+        .main-form-container {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .main-form-container h1 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 12px;
+            margin-top: 3px;
+            height: 15px;
+        }
+
+        .form-button {
+            width: 100%;
+            padding: 12px;
+            background-image: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: opacity 0.3s ease;
+        }
+
+        .form-button:hover {
+            opacity: 0.85;
+        }
+
+        .form-switch-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .form-switch-link a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .form-switch-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="menu-bar">
+        <a href="gallery.html" class="menu-link">Images</a>
+        
+        <a href="login.html" class="menu-link">Log In</a>
+    </div>
+
+    <div class="main-form-container">
+        <form id="signup-form">
+            <h1>Sign Up</h1>
+            
+            <div class="input-group">
+                <label for="signup-username">Username</label>
+                <input type="text" id="signup-username" name="username">
+                <div class="error-message" id="signup-username-error"></div>
+            </div>
+            
+            <div class="input-group">
+                <label for="signup-email">Email</label>
+                <input type="text" id="signup-email" name="email">
+                <div class="error-message" id="signup-email-error"></div>
+            </div>
+            
+            <div class="input-group">
+                <label for="signup-password">Password (min. 8 characters)</label>
+                <input type="password" id="signup-password" name="password">
+                <div class="error-message" id="signup-password-error"></div>
+            </div>
+            
+            <div class="input-group">
+                <label for="signup-confirm-password">Confirm Password</label>
+                <input type="password" id="signup-confirm-password" name="confirm-password">
+                <div class="error-message" id="signup-confirm-password-error"></div>
+            </div>
+
+            <button type="submit" class="form-button">Create Account</button>
+
+            <p class="form-switch-link">
+                Already have an account? 
+                <a href="login.html">Log In</a>
+            </form>
+        </form>
+    </div>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const signupForm = document.getElementById("signup-form");
+
+            function showError(fieldId, message) {
+                const errorField = document.getElementById(fieldId);
+                if (errorField) {
+                    errorField.textContent = message;
+                }
+            }
+
+            function clearErrors() {
+                const errorMessages = document.querySelectorAll(".error-message");
+                errorMessages.forEach(msg => { msg.textContent = ""; });
+            }
+
+            function isValidEmail(email) {
+                const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return regex.test(email);
+            }
+
+            if (signupForm) {
+                signupForm.addEventListener("submit", function(event) {
+                    event.preventDefault();
+                    clearErrors();
+                    let isValid = true;
+
+                    const username = document.getElementById("signup-username").value.trim();
+                    const email = document.getElementById("signup-email").value.trim();
+                    const password = document.getElementById("signup-password").value.trim();
+                    const confirmPassword = document.getElementById("signup-confirm-password").value.trim();
+
+                    if (username === "") {
+                        showError("signup-username-error", "Username is required.");
+                        isValid = false;
+                    }
+                    
+                    if (email === "") {
+                        showError("signup-email-error", "Email is required.");
+                        isValid = false;
+                    } else if (!isValidEmail(email)) {
+                        showError("signup-email-error", "Please enter a valid email.");
+                        isValid = false;
+                    }
+
+                    if (password === "") {
+                        showError("signup-password-error", "Password is required.");
+                        isValid = false;
+                    } else if (password.length < 8) {
+                        showError("signup-password-error", "Password must be at least 8 characters.");
+                        isValid = false;
+                    }
+
+                    if (confirmPassword === "") {
+                        showError("signup-confirm-password-error", "Please confirm your password.");
+                        isValid = false;
+                    } else if (password !== confirmPassword) {
+                        showError("signup-confirm-password-error", "Passwords do not match.");
+                        isValid = false;
+                    }
+
+                    if (isValid) {
+                        alert("Sign up successful!");
+                        signupForm.reset();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
