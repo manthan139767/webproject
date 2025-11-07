@@ -1,0 +1,63 @@
+/* Reset basic spacing */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    position: fixed;
+    top: 56px; /* navbar height */
+    left: 0;
+    overflow-y: auto;
+}
+
+.sidebar .nav-link {
+    padding: 10px 15px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    transition: 0.2s;
+    display: block;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.sidebar .nav-link.active {
+    background-color: #0d6efd;  /* bootstrap primary */
+    font-weight: bold;
+}
+
+/* Content section */
+.content {
+    margin-left: 250px;
+    margin-top: 60px;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 8px;
+}
+
+.card-header {
+    background-color: #0d6efd;
+    color: white;
+}
+
+/* Navbar fix */
+.navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Table Styling */
+table tr td, table tr th {
+    vertical-align: middle;
+}
